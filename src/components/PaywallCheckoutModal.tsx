@@ -403,11 +403,15 @@ export function PaywallCheckoutModal({
               </form>
             ) : (
               <form onSubmit={handleVerifyOtp} className="space-y-2.5">
-                {devOtpHint && (
+                {devOtpHint ? (
                   <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-800">
-                    <strong>Local Dev OTP:</strong>{" "}
-                    <span className="font-mono font-bold">{devOtpHint}</span>{" "}
-                    (no Resend key needed in dev)
+                    <strong>Verification Code:</strong>{" "}
+                    <span className="font-mono font-bold">{devOtpHint}</span>
+                  </p>
+                ) : (
+                  <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                    6-digit code sent to <strong>{email}</strong>. Check your
+                    inbox or spam folder.
                   </p>
                 )}
                 <input
