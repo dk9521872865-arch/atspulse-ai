@@ -47,6 +47,12 @@ export function Footer({ currency, onCurrencyChange }: FooterProps) {
           <Link href="/terms" className="hover:text-slate-900">
             Terms
           </Link>
+          <Link href="/refund-policy" className="hover:text-slate-900">
+            Refunds
+          </Link>
+          <Link href="/contact" className="hover:text-slate-900">
+            Contact
+          </Link>
           <button
             type="button"
             onClick={() =>

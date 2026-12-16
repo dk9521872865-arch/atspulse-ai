@@ -10,6 +10,12 @@ export async function GET() {
     user,
     isPro,
     orders,
+    authCapabilities: {
+      googleEnabled: Boolean(
+        process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ),
+      isLocalSandbox: process.env.VERCEL !== "1",
+    },
   });
 }
 

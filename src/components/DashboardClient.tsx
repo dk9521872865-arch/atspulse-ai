@@ -46,6 +46,7 @@ export function DashboardClient() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<UserRecord | null>(null);
   const [isPro, setIsPro] = useState(false);
+  const [allowGoogleSignIn, setAllowGoogleSignIn] = useState(false);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [resumes, setResumes] = useState<SavedResumeVersion[]>([]);
   const [selectedTier, setSelectedTier] = useState<PricingTier | null>(null);
@@ -61,10 +62,17 @@ export function DashboardClient() {
         user?: UserRecord | null;
         isPro?: boolean;
         orders?: OrderRecord[];
+        authCapabilities?: { googleEnabled?: boolean; isLocalSandbox?: boolean };
       };
 
       setUser(sessionData.user || null);
       setIsPro(Boolean(sessionData.isPro));
+      setAllowGoogleSignIn(
+        Boolean(
+          sessionData.authCapabilities?.googleEnabled ||
+            sessionData.authCapabilities?.isLocalSandbox
+        )
+      );
       setOrders(sessionData.orders || []);
 
       if (sessionData.user) {
@@ -92,10 +100,17 @@ export function DashboardClient() {
           user?: UserRecord | null;
           isPro?: boolean;
           orders?: OrderRecord[];
+          authCapabilities?: { googleEnabled?: boolean; isLocalSandbox?: boolean };
         }) => {
           if (!active) return;
           setUser(sessionData.user || null);
           setIsPro(Boolean(sessionData.isPro));
+          setAllowGoogleSignIn(
+            Boolean(
+              sessionData.authCapabilities?.googleEnabled ||
+                sessionData.authCapabilities?.isLocalSandbox
+            )
+          );
           setOrders(sessionData.orders || []);
 
           if (sessionData.user) {
@@ -528,6 +543,7 @@ export function DashboardClient() {
           currency={currency}
           selectedTier={selectedTier}
           user={user}
+          allowGoogleSignIn={allowGoogleSignIn}
           onSelectTierChange={setSelectedTier}
           onAuthSuccess={() => {
             void loadDashboardData();

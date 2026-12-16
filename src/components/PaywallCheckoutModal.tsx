@@ -18,6 +18,7 @@ interface PaywallCheckoutModalProps {
   currency: Currency;
   selectedTier: PricingTier;
   user: UserRecord | null;
+  allowGoogleSignIn: boolean;
   onSelectTierChange: (tier: PricingTier) => void;
   onAuthSuccess: (user: UserRecord, isPro: boolean) => void;
   onPaymentSuccess: (user: UserRecord, order: OrderRecord) => void;
@@ -65,6 +66,7 @@ export function PaywallCheckoutModal({
   currency,
   selectedTier,
   user,
+  allowGoogleSignIn,
   onSelectTierChange,
   onAuthSuccess,
   onPaymentSuccess,
@@ -356,23 +358,27 @@ export function PaywallCheckoutModal({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={handleGoogleSignIn}
-              disabled={authLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 disabled:opacity-60"
-            >
-              <Sparkles className="h-4 w-4 text-blue-600" />
-              Continue with Google (1-Click)
-            </button>
+            {allowGoogleSignIn && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleGoogleSignIn}
+                  disabled={authLoading}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 disabled:opacity-60"
+                >
+                  <Sparkles className="h-4 w-4 text-blue-600" />
+                  Continue with Google (1-Click)
+                </button>
 
-            <div className="relative flex items-center py-1">
-              <div className="flex-grow border-t border-slate-200" />
-              <span className="mx-3 text-[11px] font-medium text-slate-400">
-                or sign in with Email OTP
-              </span>
-              <div className="flex-grow border-t border-slate-200" />
-            </div>
+                <div className="relative flex items-center py-1">
+                  <div className="flex-grow border-t border-slate-200" />
+                  <span className="mx-3 text-[11px] font-medium text-slate-400">
+                    or sign in with Email OTP
+                  </span>
+                  <div className="flex-grow border-t border-slate-200" />
+                </div>
+              </>
+            )}
 
             {!otpSent ? (
               <form onSubmit={handleSendOtp} className="space-y-2.5">

@@ -35,18 +35,52 @@ export function LandingPageClient() {
 
   const [user, setUser] = useState<UserRecord | null>(null);
   const [isPro, setIsPro] = useState(false);
+  const [allowGoogleSignIn, setAllowGoogleSignIn] = useState(false);
   const [selectedTier, setSelectedTier] = useState<PricingTier | null>(null);
 
   useEffect(() => {
     trackFunnelEvent("landing_viewed");
     let active = true;
+
+    const params = new URLSearchParams(window.location.search);
+    const stripeSessionId =
+      params.get("checkout") === "success" ? params.get("session_id") : null;
+
     fetch("/api/auth/session")
       .then((res) => res.json())
-      .then((data: { user?: UserRecord | null; isPro?: boolean }) => {
-        if (!active) return;
-        setUser(data.user || null);
-        setIsPro(Boolean(data.isPro));
-      })
+      .then(
+        async (data: {
+          user?: UserRecord | null;
+          isPro?: boolean;
+          authCapabilities?: { googleEnabled?: boolean; isLocalSandbox?: boolean };
+        }) => {
+          if (!active) return;
+          setUser(data.user || null);
+          setIsPro(Boolean(data.isPro));
+          setAllowGoogleSignIn(
+            Boolean(
+              data.authCapabilities?.googleEnabled ||
+                data.authCapabilities?.isLocalSandbox
+            )
+          );
+
+          if (stripeSessionId && data.user) {
+            const verifyRes = await fetch("/api/payments/stripe/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sessionId: stripeSessionId }),
+            });
+            if (active && verifyRes.ok) {
+              const verified = (await verifyRes.json()) as {
+                user?: UserRecord;
+                isPro?: boolean;
+              };
+              if (verified.user) setUser(verified.user);
+              if (verified.isPro) setIsPro(true);
+            }
+          }
+        }
+      )
       .catch(() => {
         // Ignore initial session fetch errors
       });
@@ -114,6 +148,7 @@ export function LandingPageClient() {
           currency={currency}
           selectedTier={selectedTier}
           user={user}
+          allowGoogleSignIn={allowGoogleSignIn}
           onSelectTierChange={setSelectedTier}
           onAuthSuccess={(authedUser, authedIsPro) => {
             setUser(authedUser);
