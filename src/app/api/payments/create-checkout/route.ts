@@ -200,7 +200,19 @@ export async function POST(request: Request) {
     }
   }
 
-  // 3. Sandbox Self-Serve Checkout (active when live gateway keys are unset)
+  // 3. Sandbox Self-Serve Checkout (local dev only — blocked on live Vercel production)
+  if (process.env.VERCEL === "1") {
+    return NextResponse.json(
+      {
+        error:
+          currency === "USD"
+            ? "Global USD checkout is launching soon. Switch currency to INR (₹) to pay instantly via Razorpay."
+            : "Payment gateway is temporarily unavailable. Please try again shortly.",
+      },
+      { status: 503 }
+    );
+  }
+
   const sandboxOrderId = `order_sbx_${crypto.randomUUID().slice(0, 10)}`;
   const order = await createOrderRecord({
     userId: user.id,

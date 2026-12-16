@@ -8,6 +8,13 @@ import {
 } from "@/lib/entitlements-store";
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL === "1") {
+    return NextResponse.json(
+      { error: "Sandbox confirmation is disabled in production." },
+      { status: 403 }
+    );
+  }
+
   const { user } = await getCurrentSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
