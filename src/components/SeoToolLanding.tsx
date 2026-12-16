@@ -20,6 +20,8 @@ export function SeoToolLanding({
   faqs,
   canonicalPath,
 }: SeoToolLandingProps) {
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://atspulse-ai.vercel.app";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -28,7 +30,7 @@ export function SeoToolLanding({
         name: "ATSPulse AI",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        url: `https://atspulse.ai${canonicalPath}`,
+        url: `${appUrl}${canonicalPath}`,
         offers: {
           "@type": "Offer",
           price: "0",

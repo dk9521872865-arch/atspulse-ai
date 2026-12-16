@@ -18,7 +18,8 @@ export function Footer({ currency, onCurrencyChange }: FooterProps) {
           </div>
           <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500 sm:justify-start">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            Encrypted resume checks • Auto-delete enabled • India &amp; Global
+            Encrypted resume checks • Auto-delete • Built by{" "}
+            <strong className="font-semibold text-slate-700">Dharmendra</strong>
           </p>
         </div>
 

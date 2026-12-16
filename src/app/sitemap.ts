@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { SEO_ROLES } from "@/lib/seo-roles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://atspulse.ai";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://atspulse-ai.vercel.app";
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
