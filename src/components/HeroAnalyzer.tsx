@@ -502,10 +502,10 @@ export function HeroAnalyzer({
                   <button
                     type="button"
                     onClick={() => setResultTab("score")}
-                    className={`rounded-md px-3 py-1.5 transition ${
+                    className={`rounded-md px-3 py-1.5 ${
                       resultTab === "score"
                         ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     ATS Score &amp; Diagnostics
@@ -514,10 +514,10 @@ export function HeroAnalyzer({
                     type="button"
                     onClick={handleGenerateTailor}
                     disabled={isTailoring}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 ${
                       resultTab === "tailor"
                         ? "bg-blue-600 text-white"
-                        : "text-blue-700 hover:bg-blue-50"
+                        : "bg-blue-50 text-blue-700 hover:bg-blue-100"
                     }`}
                   >
                     <Sparkles className="h-3.5 w-3.5" />
@@ -526,10 +526,10 @@ export function HeroAnalyzer({
                   <button
                     type="button"
                     onClick={() => setResultTab("studio")}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 ${
                       resultTab === "studio"
                         ? "bg-emerald-700 text-white"
-                        : "text-emerald-700 hover:bg-emerald-50"
+                        : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                     }`}
                   >
                     <FileText className="h-3.5 w-3.5" />
@@ -538,10 +538,10 @@ export function HeroAnalyzer({
                   <button
                     type="button"
                     onClick={() => setResultTab("structure")}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 ${
                       resultTab === "structure"
                         ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     <Layers className="h-3.5 w-3.5" />

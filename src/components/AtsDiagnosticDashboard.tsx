@@ -73,6 +73,20 @@ export function AtsDiagnosticDashboard({
         ? "border-amber-200 bg-amber-50 text-amber-800"
         : "border-rose-200 bg-rose-50 text-rose-800";
 
+  const firstRealBullet =
+    parsed.experience[0]?.bullets[0] ||
+    parsed.projects[0]?.bullets[0] ||
+    "Delivered key project milestones aligned with core team goals.";
+
+  const secondRealBullet =
+    parsed.experience[0]?.bullets[1] ||
+    parsed.projects[0]?.bullets[1] ||
+    "Collaborated with stakeholders to streamline workflows and improve quality.";
+
+  const dynamicTeaserLine = /\d+%|\$\d+|₹\d+|\d+\+/.test(firstRealBullet)
+    ? firstRealBullet
+    : `${firstRealBullet.replace(/\.$/, "")}, driving [X%] measurable improvement.`;
+
   return (
     <div className="space-y-6">
       {/* Top Row: SVG Gauge + 4 Weighted Sub-Score Pillars */}
@@ -345,16 +359,10 @@ export function AtsDiagnosticDashboard({
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-700">
-            • Engineered modular React &amp; TypeScript customer dashboards,
-            cutting onboarding load time by{" "}
-            <span className="rounded bg-amber-100 px-1 font-mono font-semibold text-amber-900">
-              [X%]
-            </span>{" "}
-            while integrating REST APIs cleanly.
+            • {dynamicTeaserLine}
           </p>
           <p className="mt-1.5 select-none text-xs text-slate-400 blur-[4px]">
-            • Containerized frontend builds with Docker and CI/CD pipelines,
-            improving weekly release reliability across automated tests.
+            • {secondRealBullet}
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
             <span className="text-xs text-slate-500">

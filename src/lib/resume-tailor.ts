@@ -53,7 +53,32 @@ function hasQuantifiedMetric(text: string): boolean {
   return /\d+%|\$\d+|₹\d+|\d+\+|\d+x\b|\b\d{2,}\b/i.test(text);
 }
 
-function rewriteBulletDeterministic(original: string): {
+function pickImpactClause(rewritten: string, bulletIndex: number): string {
+  const lower = rewritten.toLowerCase();
+  if (/\b(api|backend|database|sql|query|server)\b/.test(lower)) {
+    return "reducing integration latency by [X%]";
+  }
+  if (/\b(release|sprint|deploy|ci\/cd|pipeline|review)\b/.test(lower)) {
+    return "accelerating sprint delivery cadence by [X%]";
+  }
+  if (/\b(dashboard|ui|frontend|onboarding|page|design)\b/.test(lower)) {
+    return "boosting user task completion by [X%]";
+  }
+  if (/\b(data|report|analysis|excel|power bi|tableau)\b/.test(lower)) {
+    return "saving [X hrs/week] in manual reporting";
+  }
+  const fallbacks = [
+    "improving operational efficiency by [X%]",
+    "supporting [N+] active stakeholders with zero regressions",
+    "delivering [X%] faster turnaround",
+  ];
+  return fallbacks[bulletIndex % fallbacks.length];
+}
+
+function rewriteBulletDeterministic(
+  original: string,
+  bulletIndex = 0
+): {
   tailored: string;
   improvements: string[];
 } {
@@ -83,7 +108,8 @@ function rewriteBulletDeterministic(original: string): {
   }
 
   if (!hasQuantifiedMetric(rewritten)) {
-    rewritten = `${rewritten}, improving delivery speed by [X%] across [N+] users`;
+    const clause = pickImpactClause(rewritten, bulletIndex);
+    rewritten = `${rewritten}, ${clause}`;
     improvements.push("Added [X%] metric placeholder (no fake numbers)");
   } else {
     improvements.push("Preserved real quantified metric");
@@ -124,18 +150,23 @@ function buildTailoredSummary(
   jdPrioritySkills: string[],
   matchedKeywords: string[]
 ): string {
-  const topSkills = Array.from(
+  const matchedPool = Array.from(
     new Set([...jdPrioritySkills, ...matchedKeywords])
   ).slice(0, 5);
+  const candidateRealSkills = parsed.skills.slice(0, 4).join(", ");
 
   const yearsMatch = parsed.rawText.match(/(\d+(?:\.\d+)?\+?\s*years?)/i);
-  const yearsPhrase = yearsMatch ? `${yearsMatch[1]} of experience` : "hands-on experience";
-  const skillText =
-    topSkills.length > 0
-      ? topSkills.join(", ")
-      : "modern cross-functional delivery";
+  const yearsPhrase = yearsMatch
+    ? `${yearsMatch[1]} of hands-on experience`
+    : "hands-on project experience";
 
-  return `${targetRoleTitle} with ${yearsPhrase} delivering production solutions using ${skillText}. Proven track record of shipping clean, user-focused features and improving measurable system reliability by [X%]. Ready to contribute immediate execution and ownership to high-velocity engineering and product teams.`;
+  if (matchedPool.length === 0) {
+    const backgroundSkills =
+      candidateRealSkills || "structured problem-solving and technical delivery";
+    return `Analytical professional targeting ${targetRoleTitle} opportunities, bringing ${yearsPhrase} in ${backgroundSkills}. Proven track record of owning end-to-end execution and driving [X%] measurable efficiency gains. Ready to apply disciplined engineering and quantitative rigor to ${targetRoleTitle} workflows.`;
+  }
+
+  return `${targetRoleTitle} candidate with ${yearsPhrase} across ${matchedPool.join(", ")}. Proven track record of shipping clean, user-focused solutions and improving measurable system reliability by [X%]. Ready to contribute immediate execution and ownership to high-velocity teams.`;
 }
 
 function buildCoverLetter(
@@ -251,7 +282,7 @@ Return ONLY valid JSON with keys: tailoredSummary (string), rewrittenBullets (ar
         tailored:
           aiMatch && typeof aiMatch.tailored === "string"
             ? aiMatch.tailored
-            : rewriteBulletDeterministic(item.original).tailored,
+            : rewriteBulletDeterministic(item.original, idx).tailored,
         improvements:
           aiMatch && Array.isArray(aiMatch.improvements)
             ? aiMatch.improvements.filter((s): s is string => typeof s === "string")
@@ -304,7 +335,7 @@ export async function tailorResumeTruthfully(
   const bulletDiffs: BulletRewriteDiff[] =
     aiResult?.bulletDiffs ||
     rawBullets.map((item, idx) => {
-      const rewritten = rewriteBulletDeterministic(item.original);
+      const rewritten = rewriteBulletDeterministic(item.original, idx);
       return {
         id: `bullet-${idx}`,
         section: item.section,
