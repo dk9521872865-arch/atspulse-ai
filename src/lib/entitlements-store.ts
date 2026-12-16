@@ -746,3 +746,126 @@ export async function deleteUserAndAllData(userId: string): Promise<{
   writeStore(store);
   return { deletedResumes, deletedOrders };
 }
+
+export interface AdminOverviewData {
+  users: UserRecord[];
+  orders: OrderRecord[];
+  resumes: SavedResumeVersion[];
+}
+
+export async function getAdminOverviewData(): Promise<AdminOverviewData> {
+  if (isPostgresConfigured()) {
+    const pool = await ensureDbReady();
+    const [usersRes, ordersRes, resumesRes] = await Promise.all([
+      pool.query("SELECT * FROM users ORDER BY updated_at DESC"),
+      pool.query("SELECT * FROM orders ORDER BY created_at DESC"),
+      pool.query("SELECT * FROM saved_resumes ORDER BY created_at DESC"),
+    ]);
+
+    return {
+      users: usersRes.rows.map(mapPgUser),
+      orders: ordersRes.rows.map(mapPgOrder),
+      resumes: resumesRes.rows.map((row) => ({
+        id: String(row.id),
+        userId: String(row.user_id),
+        title: String(row.title),
+        targetRole: String(row.target_role),
+        atsScore: Number(row.ats_score),
+        projectedScore:
+          row.projected_score !== null ? Number(row.projected_score) : null,
+        document: row.document_json as EditableResumeDocument,
+        createdAt: new Date(String(row.created_at)).toISOString(),
+      })),
+    };
+  }
+
+  const store = readStore();
+  return {
+    users: Object.values(store.users).sort((a, b) =>
+      b.updatedAt.localeCompare(a.updatedAt)
+    ),
+    orders: Object.values(store.orders).sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt)
+    ),
+    resumes: Object.values(store.resumes).sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt)
+    ),
+  };
+}
+
+export async function adminSetUserPlan(
+  userId: string,
+  plan: PlanId
+): Promise<UserRecord | null> {
+  const passExpiresAt =
+    plan === "free"
+      ? null
+      : new Date(
+          Date.now() + (plan === "pass-7d" ? 7 : 30) * 24 * 60 * 60 * 1000
+        ).toISOString();
+
+  if (isPostgresConfigured()) {
+    const pool = await ensureDbReady();
+    const res = await pool.query(
+      "UPDATE users SET plan = $1, pass_expires_at = $2, subscription_cancelled = FALSE, updated_at = NOW() WHERE id = $3 RETURNING *",
+      [plan, passExpiresAt, userId]
+    );
+    return res.rows[0] ? mapPgUser(res.rows[0]) : null;
+  }
+
+  const store = readStore();
+  const user = store.users[userId];
+  if (!user) return null;
+
+  user.plan = plan;
+  user.passExpiresAt = passExpiresAt;
+  user.subscriptionCancelled = false;
+  user.updatedAt = new Date().toISOString();
+  store.users[userId] = user;
+  writeStore(store);
+  return user;
+}
+
+export async function adminDeleteResumeById(resumeId: string): Promise<boolean> {
+  if (isPostgresConfigured()) {
+    const pool = await ensureDbReady();
+    const res = await pool.query("DELETE FROM saved_resumes WHERE id = $1", [
+      resumeId,
+    ]);
+    return (res.rowCount || 0) > 0;
+  }
+
+  const store = readStore();
+  if (!store.resumes[resumeId]) return false;
+  delete store.resumes[resumeId];
+  writeStore(store);
+  return true;
+}
+
+export async function getSavedResumeById(
+  resumeId: string
+): Promise<SavedResumeVersion | null> {
+  if (isPostgresConfigured()) {
+    const pool = await ensureDbReady();
+    const res = await pool.query(
+      "SELECT * FROM saved_resumes WHERE id = $1 LIMIT 1",
+      [resumeId]
+    );
+    const row = res.rows[0];
+    if (!row) return null;
+    return {
+      id: String(row.id),
+      userId: String(row.user_id),
+      title: String(row.title),
+      targetRole: String(row.target_role),
+      atsScore: Number(row.ats_score),
+      projectedScore:
+        row.projected_score !== null ? Number(row.projected_score) : null,
+      document: row.document_json as EditableResumeDocument,
+      createdAt: new Date(String(row.created_at)).toISOString(),
+    };
+  }
+
+  const store = readStore();
+  return store.resumes[resumeId] || null;
+}
