@@ -75,7 +75,7 @@ export async function getCurrentSessionUser(): Promise<{
   const verified = verifySessionToken(rawToken);
   if (!verified) return { user: null, isPro: false };
 
-  const user = getUserById(verified.userId);
+  const user = await getUserById(verified.userId);
   return {
     user,
     isPro: isUserEntitled(user),

@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const valid = verifyStoredOtp(email, code);
+  const valid = await verifyStoredOtp(email, code);
   if (!valid) {
     return NextResponse.json(
       { error: "Invalid or expired OTP code. Please request a new one." },
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = upsertUserByEmail(email, name);
+  const user = await upsertUserByEmail(email, name);
   const token = signSessionToken(user.id);
 
   const res = NextResponse.json({

@@ -50,7 +50,7 @@ export async function GET(request: Request) {
       return NextResponse.redirect(`${appUrl}/?authError=google_no_email`);
     }
 
-    const user = upsertUserByEmail(profile.email, profile.name);
+    const user = await upsertUserByEmail(profile.email, profile.name);
     const sessionToken = signSessionToken(user.id);
     const res = NextResponse.redirect(`${appUrl}/#analyzer`);
     res.cookies.set(SESSION_COOKIE_NAME, sessionToken, {

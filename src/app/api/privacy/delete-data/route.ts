@@ -10,7 +10,7 @@ export async function DELETE() {
     return res;
   }
 
-  const summary = deleteUserAndAllData(user.id);
+  const summary = await deleteUserAndAllData(user.id);
   const res = NextResponse.json({
     deleted: true,
     ...summary,

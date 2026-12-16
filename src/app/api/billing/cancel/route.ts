@@ -15,7 +15,7 @@ export async function POST() {
     );
   }
 
-  const updated = cancelUserSubscription(user.id);
+  const updated = await cancelUserSubscription(user.id);
   if (!updated) {
     return NextResponse.json({ error: "User not found." }, { status: 404 });
   }

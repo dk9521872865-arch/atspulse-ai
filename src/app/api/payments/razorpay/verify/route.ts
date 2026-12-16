@@ -55,12 +55,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const existingOrder = getOrderByProviderOrderId(orderId);
+  const existingOrder = await getOrderByProviderOrderId(orderId);
   if (!existingOrder || existingOrder.userId !== user.id) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
   }
 
-  const upgraded = markOrderPaidAndUpgrade(existingOrder.id, paymentId);
+  const upgraded = await markOrderPaidAndUpgrade(existingOrder.id, paymentId);
   if (!upgraded) {
     return NextResponse.json(
       { error: "Unable to upgrade user account." },

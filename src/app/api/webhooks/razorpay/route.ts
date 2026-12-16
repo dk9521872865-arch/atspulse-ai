@@ -48,9 +48,9 @@ export async function POST(request: Request) {
     const paymentId = event.payload?.payment?.entity?.id || "rzp_webhook";
 
     if (providerOrderId) {
-      const order = getOrderByProviderOrderId(providerOrderId);
+      const order = await getOrderByProviderOrderId(providerOrderId);
       if (order) {
-        const upgraded = markOrderPaidAndUpgrade(order.id, paymentId);
+        const upgraded = await markOrderPaidAndUpgrade(order.id, paymentId);
         if (upgraded && !upgraded.alreadyPaid) {
           await sendPaymentReceiptEmail(upgraded.user, upgraded.order);
         }

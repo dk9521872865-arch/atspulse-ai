@@ -66,9 +66,9 @@ export async function POST(request: Request) {
       event.data?.object?.payment_intent || "stripe_webhook";
 
     if (sessionId) {
-      const order = getOrderByProviderOrderId(sessionId);
+      const order = await getOrderByProviderOrderId(sessionId);
       if (order) {
-        const upgraded = markOrderPaidAndUpgrade(order.id, paymentIntent);
+        const upgraded = await markOrderPaidAndUpgrade(order.id, paymentIntent);
         if (upgraded && !upgraded.alreadyPaid) {
           await sendPaymentReceiptEmail(upgraded.user, upgraded.order);
         }

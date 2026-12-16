@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   try {
     const { user, isPro } = await getCurrentSessionUser();
     if (!isPro) {
-      const rate = checkAndConsumeRateLimit({
+      const rate = await checkAndConsumeRateLimit({
         scope: "free-scan",
         identifier: user?.id || getClientIp(request),
         limit: FREE_DAILY_SCAN_LIMIT,
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
 
     const parsedResume = parseResumeIntoSections(rawText, extraLinks);
     if (!user) {
-      recordGuestUploadMetadata(diagnostics.fileType, parsedResume.wordCount);
+      await recordGuestUploadMetadata(diagnostics.fileType, parsedResume.wordCount);
     }
 
     const atsReport = await evaluateAtsReport(

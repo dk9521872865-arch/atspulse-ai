@@ -26,7 +26,7 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   if (searchParams.get("mode") === "sandbox") {
-    const user = upsertUserByEmail("google.demo@atspulse.ai", "Priya Nair");
+    const user = await upsertUserByEmail("google.demo@atspulse.ai", "Priya Nair");
     const token = signSessionToken(user.id);
     const res = NextResponse.json({
       user,

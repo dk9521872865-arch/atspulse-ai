@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const rate = checkAndConsumeRateLimit({
+  const rate = await checkAndConsumeRateLimit({
     scope: "otp-send",
     identifier: `${getClientIp(request)}:${email}`,
     limit: 5,
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   }
 
   const code = String(crypto.randomInt(100000, 999999));
-  saveOtp(email, code);
+  await saveOtp(email, code);
 
   const { sentViaResend } = await sendOtpEmail(email, code);
 

@@ -93,7 +93,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const order = createOrderRecord({
+      const order = await createOrderRecord({
         userId: user.id,
         email: user.email,
         tierId,
@@ -175,7 +175,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const order = createOrderRecord({
+      const order = await createOrderRecord({
         userId: user.id,
         email: user.email,
         tierId,
@@ -202,7 +202,7 @@ export async function POST(request: Request) {
 
   // 3. Sandbox Self-Serve Checkout (active when live gateway keys are unset)
   const sandboxOrderId = `order_sbx_${crypto.randomUUID().slice(0, 10)}`;
-  const order = createOrderRecord({
+  const order = await createOrderRecord({
     userId: user.id,
     email: user.email,
     tierId,

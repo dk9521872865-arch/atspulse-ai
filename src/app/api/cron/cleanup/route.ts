@@ -11,8 +11,8 @@ export async function GET(request: Request) {
     }
   }
 
-  const storeCleanup = purgeExpiredTempData();
-  const expiredRateLimitBuckets = purgeExpiredRateLimits();
+  const storeCleanup = await purgeExpiredTempData();
+  const expiredRateLimitBuckets = await purgeExpiredRateLimits();
 
   return NextResponse.json({
     ok: true,

@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   try {
     const { user, isPro } = await getCurrentSessionUser();
     if (!isPro) {
-      const rate = checkAndConsumeRateLimit({
+      const rate = await checkAndConsumeRateLimit({
         scope: "free-tailor",
         identifier: user?.id || getClientIp(request),
         limit: FREE_DAILY_TAILOR_LIMIT,

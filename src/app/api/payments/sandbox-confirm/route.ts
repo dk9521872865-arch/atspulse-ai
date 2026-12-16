@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const existingOrder = getOrderByProviderOrderId(providerOrderId);
+  const existingOrder = await getOrderByProviderOrderId(providerOrderId);
   if (
     !existingOrder ||
     existingOrder.userId !== user.id ||
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   }
 
   const paymentId = `pay_sbx_${crypto.randomUUID().slice(0, 10)}`;
-  const upgraded = markOrderPaidAndUpgrade(existingOrder.id, paymentId);
+  const upgraded = await markOrderPaidAndUpgrade(existingOrder.id, paymentId);
   if (!upgraded) {
     return NextResponse.json(
       { error: "Failed to upgrade pass." },

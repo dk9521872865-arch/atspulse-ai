@@ -12,7 +12,7 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
-  const resumes = getResumeVersionsForUser(user.id);
+  const resumes = await getResumeVersionsForUser(user.id);
   return NextResponse.json({ resumes });
 }
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const saved = saveResumeVersion({
+  const saved = await saveResumeVersion({
     userId: user.id,
     title:
       body.title ||
@@ -67,7 +67,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Resume id required." }, { status: 400 });
   }
 
-  const deleted = deleteResumeVersion(user.id, id);
+  const deleted = await deleteResumeVersion(user.id, id);
   if (!deleted) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }

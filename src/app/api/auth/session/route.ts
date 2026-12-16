@@ -4,7 +4,7 @@ import { getOrdersForUser } from "@/lib/entitlements-store";
 
 export async function GET() {
   const { user, isPro } = await getCurrentSessionUser();
-  const orders = user ? getOrdersForUser(user.id) : [];
+  const orders = user ? await getOrdersForUser(user.id) : [];
 
   return NextResponse.json({
     user,
