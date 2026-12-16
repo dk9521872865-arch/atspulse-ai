@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ShieldCheck, Sparkles } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import type { Currency } from "@/lib/ats-data";
 
 interface FooterProps {
@@ -12,13 +13,8 @@ export function Footer({ currency, onCurrencyChange }: FooterProps) {
     <footer className="border-t border-slate-200 bg-white py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
         <div>
-          <div className="flex items-center justify-center gap-2 sm:justify-start">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-sm font-extrabold text-slate-900">
-              ATSPulse<span className="text-blue-600">.ai</span>
-            </span>
+          <div className="flex items-center justify-center sm:justify-start">
+            <BrandLogo size="sm" />
           </div>
           <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500 sm:justify-start">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
@@ -44,6 +40,12 @@ export function Footer({ currency, onCurrencyChange }: FooterProps) {
           </Link>
           <Link href="/dashboard" className="hover:text-slate-900">
             Dashboard
+          </Link>
+          <Link href="/privacy" className="hover:text-slate-900">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-slate-900">
+            Terms
           </Link>
           <button
             type="button"

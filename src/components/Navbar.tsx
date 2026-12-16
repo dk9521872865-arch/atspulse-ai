@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, LayoutDashboard, LogOut, Sparkles, ShieldCheck } from "lucide-react";
+import { Crown, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import type { Currency } from "@/lib/ats-data";
 import type { UserRecord } from "@/lib/entitlements-store";
 
@@ -23,19 +24,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm shadow-blue-600/20">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-base font-extrabold tracking-tight text-slate-900">
-              ATSPulse<span className="text-blue-600">.ai</span>
-            </span>
-            <span className="hidden text-[11px] font-medium text-slate-500 sm:inline">
-              India + Global ATS Tailor
-            </span>
-          </div>
-        </a>
+        <BrandLogo showTagline />
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
           <Link href="/#analyzer" className="transition hover:text-slate-900">

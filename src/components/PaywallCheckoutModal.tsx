@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   CreditCard,
@@ -566,7 +567,14 @@ export function PaywallCheckoutModal({
 
             <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              Instant unlock • Automated email receipt • Zero calling
+              Instant unlock • Receipt email •{" "}
+              <Link href="/terms" className="underline hover:text-slate-800">
+                Terms
+              </Link>{" "}
+              &amp;{" "}
+              <Link href="/privacy" className="underline hover:text-slate-800">
+                Privacy
+              </Link>
             </p>
           </div>
         )}

@@ -5,8 +5,8 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { getSeoRoleBySlug, SEO_ROLES } from "@/lib/seo-roles";
 
 export function generateStaticParams() {
@@ -42,14 +42,7 @@ export default async function RoleKeywordsPage({
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 font-extrabold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <span>
-              ATSPulse<span className="text-blue-600">.ai</span>
-            </span>
-          </Link>
+          <BrandLogo size="sm" />
           <Link
             href="/#analyzer"
             className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"

@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       priority: 0.85,
     },
+    { url: `${baseUrl}/privacy`, lastModified: now, priority: 0.4 },
+    { url: `${baseUrl}/terms`, lastModified: now, priority: 0.4 },
   ];
 
   const roleRoutes: MetadataRoute.Sitemap = SEO_ROLES.map((role) => ({

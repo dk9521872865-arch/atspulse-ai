@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SEO_ROLES } from "@/lib/seo-roles";
 
 interface SeoToolLandingProps {
@@ -57,14 +58,7 @@ export function SeoToolLanding({
 
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 font-extrabold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <span>
-              ATSPulse<span className="text-blue-600">.ai</span>
-            </span>
-          </Link>
+          <BrandLogo size="sm" />
 
           <div className="flex items-center gap-4 text-xs font-semibold">
             <Link href="/dashboard" className="text-slate-600 hover:text-slate-900">
