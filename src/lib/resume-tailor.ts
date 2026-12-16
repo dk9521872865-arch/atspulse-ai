@@ -226,8 +226,9 @@ STRICT ANTI-HALLUCINATION RULES:
 Return ONLY valid JSON with keys: tailoredSummary (string), rewrittenBullets (array of { original, tailored, improvements: string[] }), coverLetter (string).`;
 
   try {
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -243,7 +244,7 @@ Return ONLY valid JSON with keys: tailoredSummary (string), rewrittenBullets (ar
           ],
           generationConfig: { responseMimeType: "application/json" },
         }),
-        signal: AbortSignal.timeout(7000),
+        signal: AbortSignal.timeout(12000),
       }
     );
 

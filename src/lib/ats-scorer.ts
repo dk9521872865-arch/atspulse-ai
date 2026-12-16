@@ -320,10 +320,11 @@ async function getSemanticAiMatches(
   }
 
   try {
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const prompt = `Compare this resume against the missing keywords list. Return ONLY a JSON array of strings containing keywords from missing_terms that are clearly demonstrated by equivalent tools or projects in the resume (do not guess or stretch).\nmissing_terms: ${JSON.stringify(missingTerms)}\nresume: ${resumeText.slice(0, 3500)}`;
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -331,7 +332,7 @@ async function getSemanticAiMatches(
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { responseMimeType: "application/json" },
         }),
-        signal: AbortSignal.timeout(4000),
+        signal: AbortSignal.timeout(7000),
       }
     );
 
